@@ -10,7 +10,7 @@ slint::slint! {
         background: #20242b;
 
         in-out property <string> selected: "";
-        in-out property <string> element-text: "Preview Button";
+        in-out property <string> element_text: "Preview Button";
 
         HorizontalLayout {
             spacing: 8px;
@@ -27,14 +27,14 @@ slint::slint! {
                         text: "＋ Button";
                         clicked => {
                             root.selected = "Button";
-                            root.element-text = "Button";
+                            root.element_text = "Button";
                         }
                     }
                     Button {
                         text: "＋ Label";
                         clicked => {
                             root.selected = "Label";
-                            root.element-text = "Label";
+                            root.element_text = "Label";
                         }
                     }
                 }
@@ -56,16 +56,18 @@ slint::slint! {
                                 text: "Preview Button";
                                 clicked => {
                                     root.selected = "Button";
-                                    root.element-text = "Preview Button";
+                                    root.element_text = "Preview Button";
                                 }
                             }
-                            Text {
-                                text: "Preview Label";
-                                color: #20242b;
-                                font-size: 16px;
+                            TouchArea {
                                 clicked => {
                                     root.selected = "Label";
-                                    root.element-text = "Preview Label";
+                                    root.element_text = "Preview Label";
+                                }
+                                Text {
+                                    text: "Preview Label";
+                                    color: #20242b;
+                                    font-size: 16px;
                                 }
                             }
                         }
@@ -86,8 +88,8 @@ slint::slint! {
                     }
                     Text { text: "Text"; color: #d7dce2; }
                     LineEdit {
-                        text: root.element-text;
-                        edited(value) => { root.element-text = value; }
+                        text: root.element_text;
+                        edited(value) => { root.element_text = value; }
                     }
                 }
             }
