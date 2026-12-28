@@ -60,6 +60,8 @@ slint::slint! {
                                 }
                             }
                             TouchArea {
+                                width: 150px;
+                                height: 32px;
                                 clicked => {
                                     root.selected = "Label";
                                     root.element_text = "Preview Label";
