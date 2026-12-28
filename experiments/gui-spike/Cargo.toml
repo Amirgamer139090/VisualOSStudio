@@ -1,0 +1,27 @@
+[workspace]
+
+[package]
+name = "vos-gui-spike"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+
+[features]
+default = []
+egui-spike = ["dep:eframe"]
+slint-spike = ["dep:slint"]
+
+[dependencies]
+eframe = { version = "=0.38.1", optional = true }
+slint = { version = "=1.19.1", optional = true }
+
+[[bin]]
+name = "egui-spike"
+path = "src/bin/egui_spike.rs"
+required-features = ["egui-spike"]
+
+[[bin]]
+name = "slint-spike"
+path = "src/bin/slint_spike.rs"
+required-features = ["slint-spike"]
